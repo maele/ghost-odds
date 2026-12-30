@@ -1,0 +1,27 @@
+{
+ "name": "Quality Ghost Odds",
+ "updated": "2026-12-30T20:35:35Z",
+ "apk": 1,
+ "day": "2026-12-30",
+ "next": "2026-12-31T07:00:00Z",
+ "best": {
+  "kind": "likely",
+  "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "league": "Premier League",
+  "home": "Ipswich",
+  "away": "Chelsea",
+  "kickoff": "2026-12-30T20:15:00Z",
+  "has_time": true,
+  "bet": "Chelsea to win",
+  "odds": 1.67,
+  "book": "Betway",
+  "chance": 0.578,
+  "edge": -0.0348,
+  "need": 1.817,
+  "stake": null,
+  "status": "open",
+  "score": null,
+  "advice": "Not a value bet at this price, which would need 1.82. Keep it small or skip it."
+ },
+ "top": []
+}
