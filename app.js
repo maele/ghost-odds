@@ -9,11 +9,12 @@ const pct = v => Math.round(v * 100) + '%';
 const up = v => (Math.ceil(v * 100 - 1e-6) / 100).toFixed(2);
 const signed = v => (v < 0 ? '\u2212' : '+') + Math.abs(v * 100).toFixed(1) + '%';
 const kickoff = t => { const d = new Date(t.kickoff); return date(d, { weekday: 'short', day: 'numeric', month: 'short' }) + (t.has_time ? ', ' + clock(d) : ''); };
-const RESULT = { won: '✓ Won', lost: '✗ Lost', void: 'Void' };
+const RESULT = { won: '✓ WON', lost: '✗ LOST', void: 'Void' };
+const KIND = { day: 'Bet of the day', live: 'Half-time tip', play: 'Tip during play' };
 
 function tags(t, stake) {
   const out = [];
-  if (RESULT[t.status]) out.push(el('span', 'tag ' + t.status, RESULT[t.status] + (t.score ? ' ' + t.score : '')));
+  if (RESULT[t.status]) out.push(el('span', 'tag ' + t.status, RESULT[t.status] + (t.score && t.status !== 'void' ? ' ' + t.score : '')));
   if (t.kind === 'value') out.push(el('span', 'tag value', stake ? `Value · stake ${t.stake}%` : 'Value bet'));
   return out.length ? el('div', 'tags', ...out) : null;
 }
@@ -30,6 +31,15 @@ function row(t, i) {
     el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${t.flag} ${t.home} v ${t.away}`), el('p', 'small', kickoff(t)), tags(t, true)),
     el('div', 'odds', el('b', '', t.odds ? t.odds.toFixed(2) : up(t.need) + '+'), el('span', 'small', pct(t.chance) + ' chance'), t.edge == null ? null : el('div', 'small', signed(t.edge) + ' edge')));
 }
+function result(t) {
+  return el('li', 'done', el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${t.flag} ${t.home} v ${t.away}`),
+    el('p', 'small', [kickoff(t), KIND[t.kind] || (t.kind === 'value' ? 'Value bet' : ''), t.odds ? 'odds ' + t.odds.toFixed(2) : ''].filter(Boolean).join(' · '))),
+    el('div', 'odds', el('span', 'tag ' + t.status, RESULT[t.status]), t.score && t.status !== 'void' ? el('b', '', t.score) : null));
+}
+function results(r) {
+  if (!r || !(r.won + r.lost + r.list.length)) return [];
+  return [el('h2', '', 'Results'), el('p', 'sum', `Last ${r.days} days: ${r.won} won, ${r.lost} lost`), r.list.length ? el('ol', '', ...r.list.map(result)) : null].filter(Boolean);
+}
 function draw(d, offline) {
   document.title = $('name').textContent = d.name;
   $('day').textContent = d.day ? day(d.day) : '';
@@ -41,7 +51,7 @@ function draw(d, offline) {
     else if (new Date().toLocaleDateString('en-CA') > d.day) note = `These are yesterday's tips. New ones come at ${clock(next)}.`;
   }
   $('note').textContent = note; $('note').hidden = !note;
-  if (!d.day) return $('tips').replaceChildren(el('section', 'empty', el('p', '', 'The first tips will appear here after the next morning post.')));
+  if (!d.day) return $('tips').replaceChildren(el('section', 'empty', el('p', '', 'The first tips will appear here after the next morning post.')), ...results(d.results));
   const out = [hero(d.best)];
   if (d.top.length) {
     out.push(el('h2', '', `Top ${d.top.length > 1 ? d.top.length + ' bets' : 'bet'}`), el('ol', '', ...d.top.map(row)));
@@ -49,7 +59,7 @@ function draw(d, offline) {
     if (d.top.some(t => t.stake)) out.push(el('p', 'under', 'Stake is the share of your betting money.'));
     if (d.top.some(t => !t.odds)) out.push(el('p', 'under', 'A plus after the odds is the lowest price worth taking.'));
   } else if (d.best) out.push(el('p', 'under', 'No other bets today.'));
-  $('tips').replaceChildren(...out);
+  $('tips').replaceChildren(...out, ...results(d.results));
 }
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 async function load() {

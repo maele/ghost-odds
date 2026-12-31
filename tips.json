@@ -1,7 +1,7 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2026-12-30T21:30:00Z",
- "apk": 2,
+ "updated": "2026-12-31T04:51:55Z",
+ "apk": 3,
  "day": "2026-12-30",
  "next": "2026-12-31T07:00:00Z",
  "best": {
@@ -19,8 +19,8 @@
   "edge": -0.0348,
   "need": 1.817,
   "stake": null,
-  "status": "open",
-  "score": null,
+  "status": "won",
+  "score": "0-4",
   "advice": "Not a value bet at this price, which would need 1.82. Keep it small or skip it."
  },
  "top": [
@@ -33,11 +33,11 @@
    "kickoff": "2027-01-02T15:00:00Z",
    "has_time": true,
    "bet": "Liverpool to win",
-   "odds": 1.25,
+   "odds": 1.22,
    "book": "Betway",
-   "chance": 0.7875,
-   "edge": -0.0156,
-   "need": 1.333,
+   "chance": 0.7933,
+   "edge": -0.0322,
+   "need": 1.324,
    "stake": null,
    "status": "open",
    "score": null
@@ -53,9 +53,9 @@
    "bet": "Roma to win",
    "odds": 1.45,
    "book": "Betway",
-   "chance": 0.6782,
-   "edge": -0.0167,
-   "need": 1.548,
+   "chance": 0.6779,
+   "edge": -0.0171,
+   "need": 1.549,
    "stake": null,
    "status": "open",
    "score": null
@@ -69,14 +69,20 @@
    "kickoff": "2027-01-02T20:00:00Z",
    "has_time": true,
    "bet": "Toulouse to win",
-   "odds": 1.5,
+   "odds": 1.48,
    "book": "Betway",
-   "chance": 0.6501,
-   "edge": -0.0248,
-   "need": 1.615,
+   "chance": 0.6591,
+   "edge": -0.0245,
+   "need": 1.593,
    "stake": null,
    "status": "open",
    "score": null
   }
- ]
+ ],
+ "results": {
+  "days": 7,
+  "won": 1,
+  "lost": 0,
+  "list": []
+ }
 }

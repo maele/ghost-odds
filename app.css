@@ -14,6 +14,7 @@ ol{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid va
 .rank{color:var(--soft);font-weight:600}li .bet{font-weight:600}.small{font-size:14px;color:var(--soft)}.odds{white-space:nowrap;text-align:right;padding-left:12px;font-variant-numeric:tabular-nums}.odds b{font-size:20px;line-height:1.2;display:block}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tag{white-space:nowrap;font-size:14px;border-radius:6px;padding:1px 8px;background:var(--wash);color:var(--ink)}
 .tag.value,.tag.won{background:var(--good-bg);color:var(--good)}.tag.lost{background:var(--bad-bg);color:var(--bad)}.hero .tags{margin:0 0 10px}
+li.done{grid-template-columns:minmax(0,1fr) auto}.done .odds b{margin-top:4px}.sum{margin:-4px 0 10px;color:var(--soft)}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.under{margin-top:10px;font-size:14px;color:var(--soft)}
 footer{margin-top:28px;font-size:14px;color:var(--soft)}footer p+p{margin-top:6px}[hidden]{display:none!important}
 @media(max-width:340px){li{grid-template-columns:18px minmax(0,1fr) auto;padding:14px 12px}.odds{padding-left:8px}dd{font-size:18px}.hero .bet{font-size:22px}}
