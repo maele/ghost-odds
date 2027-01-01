@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-01T21:30:00Z",
+ "updated": "2027-01-01T22:00:00Z",
  "apk": 4,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -20,8 +20,8 @@
   "edge": null,
   "need": 1.887,
   "stake": null,
-  "status": "open",
-  "score": null,
+  "status": "lost",
+  "score": "3-1",
   "advice": "No odds found. Good value only at 1.89 or better."
  },
  "top": [
@@ -276,7 +276,7 @@
  "results": {
   "days": 7,
   "won": 15,
-  "lost": 5,
+  "lost": 6,
   "list": [
    {
     "kind": "play",
