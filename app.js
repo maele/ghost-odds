@@ -10,7 +10,7 @@ const up = v => (Math.ceil(v * 100 - 1e-6) / 100).toFixed(2);
 const signed = v => (v < 0 ? '\u2212' : '+') + Math.abs(v * 100).toFixed(1) + '%';
 const kickoff = t => { const d = new Date(t.kickoff); return date(d, { weekday: 'short', day: 'numeric', month: 'short' }) + (t.has_time ? ', ' + clock(d) : ''); };
 const RESULT = { won: '✓ WON', lost: '✗ LOST', void: 'Void' };
-const KIND = { day: 'Bet of the day', live: 'Half-time tip', play: 'Tip during play' };
+const KIND = { day: 'Bet of the day', live: 'Half-time tip', play: 'Tip during play', nba: 'NBA tip' };
 
 function tags(t, stake) {
   const out = [];
