@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-01T07:37:22Z",
+ "updated": "2027-01-01T14:25:00Z",
  "apk": 3,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -207,9 +207,27 @@
  ],
  "results": {
   "days": 7,
-  "won": 1,
+  "won": 2,
   "lost": 0,
   "list": [
+   {
+    "kind": "live",
+    "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "league": "Championship",
+    "home": "Millwall",
+    "away": "Wolves",
+    "kickoff": "2027-01-01T12:30:00Z",
+    "has_time": true,
+    "bet": "Under 4.5 goals",
+    "odds": null,
+    "book": null,
+    "chance": 0.7779,
+    "edge": null,
+    "need": 1.35,
+    "stake": null,
+    "status": "won",
+    "score": "2-0"
+   },
    {
     "kind": "day",
     "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
