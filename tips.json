@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-01T17:00:00Z",
+ "updated": "2027-01-01T17:10:00Z",
  "apk": 3,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -194,21 +194,21 @@
    "away": "Portsmouth",
    "kickoff": "2027-01-01T15:00:00Z",
    "has_time": true,
-   "bet": "Portsmouth +0.75 (Asian handicap)",
+   "bet": "Portsmouth +0.75 (Asian handicap) · half lost",
    "odds": null,
    "book": null,
    "chance": 0.5182,
    "edge": null,
    "need": 2.026,
    "stake": null,
-   "status": "open",
-   "score": null
+   "status": "lost",
+   "score": "2-1"
   }
  ],
  "results": {
   "days": 7,
   "won": 15,
-  "lost": 4,
+  "lost": 5,
   "list": [
    {
     "kind": "play",
