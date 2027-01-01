@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-01T16:00:00Z",
+ "updated": "2027-01-01T16:55:00Z",
  "apk": 3,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -93,8 +93,8 @@
    "edge": -0.0362,
    "need": 1.416,
    "stake": null,
-   "status": "open",
-   "score": null
+   "status": "won",
+   "score": "7-1"
   },
   {
    "kind": "likely",
@@ -183,8 +183,8 @@
    "edge": null,
    "need": 1.644,
    "stake": null,
-   "status": "open",
-   "score": null
+   "status": "won",
+   "score": "7-1"
   },
   {
    "kind": "market",
@@ -207,9 +207,27 @@
  ],
  "results": {
   "days": 7,
-  "won": 3,
+  "won": 6,
   "lost": 3,
   "list": [
+   {
+    "kind": "play",
+    "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "league": "Championship",
+    "home": "West Brom",
+    "away": "Stoke",
+    "kickoff": "2027-01-01T15:00:00Z",
+    "has_time": true,
+    "bet": "Under 2.5 goals",
+    "odds": null,
+    "book": null,
+    "chance": 0.7535,
+    "edge": null,
+    "need": 1.394,
+    "stake": null,
+    "status": "won",
+    "score": "1-0"
+   },
    {
     "kind": "play",
     "flag": "🇸🇦",
