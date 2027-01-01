@@ -18,6 +18,11 @@ function tags(t, stake) {
   if (t.kind === 'value') out.push(el('span', 'tag value', stake ? `Value · stake ${t.stake}%` : 'Value bet'));
   return out.length ? el('div', 'tags', ...out) : null;
 }
+// Over, whether or not the result is in yet. Without a kick-off time, the day has to pass.
+function past(t) {
+  const d = new Date(t.kickoff);
+  return t.status !== 'open' || (t.has_time ? Date.now() - d > 108e5 : new Date().toLocaleDateString('en-CA') > d.toLocaleDateString('en-CA'));
+}
 const fact = (name, value) => el('div', '', el('dt', '', name), el('dd', '', value));
 
 function hero(t) {
@@ -26,13 +31,28 @@ function hero(t) {
     el('dl', '', fact('Our chance', pct(t.chance)), fact(t.odds ? 'Odds' : 'Take only', t.odds ? t.odds.toFixed(2) : up(t.need) + '+'), t.edge == null ? null : fact('Edge', signed(t.edge))),
     t.book && el('p', 'book', 'Best price seen at ' + t.book), el('p', 'advice', t.advice));
 }
-function row(t, i) {
-  return el('li', '', el('span', 'rank', String(i + 1)),
-    el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${t.flag} ${t.home} v ${t.away}`), el('p', 'small', kickoff(t)), tags(t, true)),
+function row(t, over) {
+  const waiting = over && t.status === 'open' ? el('div', 'tags', el('span', 'tag', 'Waiting for the result')) : null;
+  return el('li', '',
+    el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${over ? t.flag + ' ' : ''}${t.home} v ${t.away}`),
+      el('p', 'small', (over ? t.league + ' · ' : '') + kickoff(t)), tags(t, true), waiting),
     el('div', 'odds', el('b', '', t.odds ? t.odds.toFixed(2) : up(t.need) + '+'), el('span', 'small', pct(t.chance) + ' chance'), t.edge == null ? null : el('div', 'small', signed(t.edge) + ' edge')));
 }
+// A card for each sport with its leagues inside, then the games that are over.
+function groups(top) {
+  const sports = new Map(), over = top.filter(past);
+  for (const t of top.filter(t => !past(t))) {
+    const sport = t.sport || '⚽ Football', name = `${t.flag} ${t.league}`;
+    if (!sports.has(sport)) sports.set(sport, new Map());
+    const its = sports.get(sport);
+    its.set(name, [...(its.get(name) || []), t]);
+  }
+  const out = [...sports].flatMap(([sport, its]) => [el('h3', '', sport),
+    el('div', 'card', ...[...its].flatMap(([name, rows]) => [el('h4', '', name), el('ol', '', ...rows.map(t => row(t, false)))]))]);
+  return over.length ? [...out, el('h3', '', 'Finished'), el('ol', '', ...over.map(t => row(t, true)))] : out;
+}
 function result(t) {
-  return el('li', 'done', el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${t.flag} ${t.home} v ${t.away}`),
+  return el('li', '', el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${t.flag} ${t.home} v ${t.away}`),
     el('p', 'small', [kickoff(t), KIND[t.kind] || (t.kind === 'value' ? 'Value bet' : ''), t.odds ? 'odds ' + t.odds.toFixed(2) : ''].filter(Boolean).join(' · '))),
     el('div', 'odds', el('span', 'tag ' + t.status, RESULT[t.status]), t.score && t.status !== 'void' ? el('b', '', t.score) : null));
 }
@@ -54,7 +74,7 @@ function draw(d, offline) {
   if (!d.day) return $('tips').replaceChildren(el('section', 'empty', el('p', '', 'The first tips will appear here after the next morning post.')), ...results(d.results));
   const out = [hero(d.best)];
   if (d.top.length) {
-    out.push(el('h2', '', `Top ${d.top.length > 1 ? d.top.length + ' bets' : 'bet'}`), el('ol', '', ...d.top.map(row)));
+    out.push(el('h2', '', `Top ${d.top.length > 1 ? d.top.length + ' bets' : 'bet'}`), ...groups(d.top));
     if (d.top.some(t => t.edge < 0)) out.push(el('p', 'under', 'A minus edge means the odds are too short: likely to win, but it loses money over time.'));
     if (d.top.some(t => t.stake)) out.push(el('p', 'under', 'Stake is the share of your betting money.'));
     if (d.top.some(t => !t.odds)) out.push(el('p', 'under', 'A plus after the odds is the lowest price worth taking.'));
