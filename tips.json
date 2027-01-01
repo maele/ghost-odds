@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-01T14:25:00Z",
+ "updated": "2027-01-01T14:45:00Z",
  "apk": 3,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -129,8 +129,8 @@
    "edge": null,
    "need": 1.709,
    "stake": null,
-   "status": "open",
-   "score": null
+   "status": "lost",
+   "score": "2-0"
   },
   {
    "kind": "likely",
@@ -208,8 +208,26 @@
  "results": {
   "days": 7,
   "won": 2,
-  "lost": 0,
+  "lost": 2,
   "list": [
+   {
+    "kind": "live",
+    "flag": "🇸🇦",
+    "league": "Saudi Pro League",
+    "home": "Abha",
+    "away": "Al Fateh",
+    "kickoff": "2027-01-01T12:50:00Z",
+    "has_time": true,
+    "bet": "Over 2.5 goals",
+    "odds": null,
+    "book": null,
+    "chance": 0.7947,
+    "edge": null,
+    "need": 1.359,
+    "stake": null,
+    "status": "lost",
+    "score": "2-0"
+   },
    {
     "kind": "live",
     "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
