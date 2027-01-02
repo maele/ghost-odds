@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-01T22:00:00Z",
+ "updated": "2027-01-02T03:05:00Z",
  "apk": 4,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -87,25 +87,6 @@
    "sport": "🏀 Basketball",
    "flag": "🏀",
    "league": "NBA",
-   "home": "Toronto Raptors",
-   "away": "LA Clippers",
-   "kickoff": "2027-01-02T00:30:00Z",
-   "has_time": true,
-   "bet": "Toronto Raptors to win (incl. overtime)",
-   "odds": 1.25,
-   "book": "Betway",
-   "chance": 0.7626,
-   "edge": -0.0467,
-   "need": 1.377,
-   "stake": null,
-   "status": "open",
-   "score": null
-  },
-  {
-   "kind": "nba",
-   "sport": "🏀 Basketball",
-   "flag": "🏀",
-   "league": "NBA",
    "home": "Utah Jazz",
    "away": "Boston Celtics",
    "kickoff": "2027-01-02T02:30:00Z",
@@ -125,6 +106,25 @@
    "sport": "🏀 Basketball",
    "flag": "🏀",
    "league": "NBA",
+   "home": "Toronto Raptors",
+   "away": "LA Clippers",
+   "kickoff": "2027-01-02T00:30:00Z",
+   "has_time": true,
+   "bet": "Toronto Raptors to win (incl. overtime)",
+   "odds": 1.25,
+   "book": "Betway",
+   "chance": 0.7626,
+   "edge": -0.0467,
+   "need": 1.377,
+   "stake": null,
+   "status": "won",
+   "score": "130-95"
+  },
+  {
+   "kind": "nba",
+   "sport": "🏀 Basketball",
+   "flag": "🏀",
+   "league": "NBA",
    "home": "Detroit Pistons",
    "away": "Orlando Magic",
    "kickoff": "2027-01-02T00:30:00Z",
@@ -136,8 +136,8 @@
    "edge": -0.0354,
    "need": 1.524,
    "stake": null,
-   "status": "open",
-   "score": null
+   "status": "won",
+   "score": "119-104"
   },
   {
    "kind": "likely",
@@ -275,7 +275,7 @@
  ],
  "results": {
   "days": 7,
-  "won": 15,
+  "won": 17,
   "lost": 6,
   "list": [
    {
