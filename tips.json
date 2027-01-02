@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-02T03:05:00Z",
+ "updated": "2027-01-02T05:00:00Z",
  "apk": 4,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -98,8 +98,8 @@
    "edge": -0.0575,
    "need": 1.393,
    "stake": null,
-   "status": "open",
-   "score": null
+   "status": "won",
+   "score": "107-121"
   },
   {
    "kind": "nba",
@@ -275,7 +275,7 @@
  ],
  "results": {
   "days": 7,
-  "won": 17,
+  "won": 18,
   "lost": 6,
   "list": [
    {
