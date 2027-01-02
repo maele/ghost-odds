@@ -51,6 +51,17 @@ function groups(top) {
     el('div', 'card', ...[...its].flatMap(([name, rows]) => [el('h4', '', name), el('ol', '', ...rows.map(t => row(t, false)))]))]);
   return over.length ? [...out, el('h3', '', 'Finished'), el('ol', '', ...over.map(t => row(t, true)))] : out;
 }
+function slip(x) {
+  const state = RESULT[x.status] ? el('span', 'tag ' + x.status, RESULT[x.status]) : null;
+  return el('details', 'card slip', el('summary', '', el('b', '', `${x.target} odds`), ` · ${x.legs.length} bets · about ${x.odds.toFixed(2)} · ${pct(x.chance)} chance `, state),
+    el('ol', '', ...x.legs.map(l => el('li', '',
+      el('div', '', el('p', 'bet', l.bet), el('p', 'small', `${l.flag} ${l.home} v ${l.away}`), el('p', 'small', kickoff(l)), tags(l, false)),
+      el('div', 'odds', el('b', '', (l.quoted ? '' : '~') + l.odds.toFixed(2)), el('span', 'small', pct(l.chance) + ' chance'))))));
+}
+function slips(all) {
+  if (!all || !all.length) return [];
+  return [el('h2', '', '🔒 Safe odds'), ...all.map(slip), el('p', 'under', 'Every bet must win, so these usually lose, and they lose money over time. Keep stakes very small. ~ means the odds are our estimate.')];
+}
 function result(t) {
   return el('li', '', el('div', '', el('p', 'bet', t.bet), el('p', 'small', `${t.flag} ${t.home} v ${t.away}`),
     el('p', 'small', [kickoff(t), KIND[t.kind] || (t.kind === 'value' ? 'Value bet' : ''), t.odds ? 'odds ' + t.odds.toFixed(2) : ''].filter(Boolean).join(' · '))),
@@ -79,7 +90,7 @@ function draw(d, offline) {
     if (d.top.some(t => t.stake)) out.push(el('p', 'under', 'Stake is the share of your betting money.'));
     if (d.top.some(t => !t.odds)) out.push(el('p', 'under', 'A plus after the odds is the lowest price worth taking.'));
   } else if (d.best) out.push(el('p', 'under', 'No other bets today.'));
-  $('tips').replaceChildren(...out, ...results(d.results));
+  $('tips').replaceChildren(...out, ...slips(d.slips), ...results(d.results));
 }
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 async function load() {

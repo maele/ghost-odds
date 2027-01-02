@@ -19,3 +19,4 @@ h3{font-size:16px;margin:18px 0 8px}h2+h3{margin-top:0}h4{font-size:14px;margin:
 .empty{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.under{margin-top:10px;font-size:14px;color:var(--soft)}
 footer{margin-top:28px;font-size:14px;color:var(--soft)}footer p+p{margin-top:6px}[hidden]{display:none!important}
 @media(max-width:340px){li{padding:14px 12px}h4{padding:8px 12px}.odds{padding-left:8px}dd{font-size:18px}.hero .bet{font-size:22px}}
+.slip{margin-bottom:10px}.slip summary{padding:14px 16px;color:var(--ink)}.slip ol{border-top:1px solid var(--line)}.slip summary .tag{margin-left:4px}

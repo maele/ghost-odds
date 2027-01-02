@@ -1,6 +1,6 @@
 {
  "name": "Quality Ghost Odds",
- "updated": "2027-01-02T05:00:00Z",
+ "updated": "2027-01-02T06:14:07Z",
  "apk": 4,
  "day": "2027-01-01",
  "next": "2027-01-02T07:00:00Z",
@@ -37,9 +37,9 @@
    "bet": "Under 3.5 goals",
    "odds": 1.2,
    "book": "Betway",
-   "chance": 0.8158,
-   "edge": -0.0211,
-   "need": 1.287,
+   "chance": 0.8199,
+   "edge": -0.0161,
+   "need": 1.281,
    "stake": null,
    "status": "open",
    "score": null
@@ -56,9 +56,9 @@
    "bet": "Sociedad or draw (double chance)",
    "odds": 1.2,
    "book": "Betway",
-   "chance": 0.8224,
-   "edge": -0.0131,
-   "need": 1.277,
+   "chance": 0.8231,
+   "edge": -0.0122,
+   "need": 1.276,
    "stake": null,
    "status": "open",
    "score": null
@@ -75,8 +75,8 @@
    "bet": "Over 1.5 goals",
    "odds": 1.2,
    "book": "Betway",
-   "chance": 0.814,
-   "edge": -0.0232,
+   "chance": 0.8141,
+   "edge": -0.0231,
    "need": 1.29,
    "stake": null,
    "status": "open",
@@ -273,6 +273,7 @@
    "score": "2-0"
   }
  ],
+ "slips": [],
  "results": {
   "days": 7,
   "won": 18,
